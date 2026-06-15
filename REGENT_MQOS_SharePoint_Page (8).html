@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing Quality Operating System — REGENT Craft Inc.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   REGENT MQOS INTRANET PAGE
+   Version: 1.0 — June 2026
+   Owner: Manufacturing Quality
+   
+   HOW TO UPDATE DOCUMENT LINKS:
+   Search for "<!-- LINK:" comments throughout this file.
+   Replace the href="#" with the actual SharePoint document URL.
+   Example: href="https://regentcraft.sharepoint.com/sites/REGENT-Quality/..."
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:       #002B49;
+  --navy-mid:   #083A50;
+  --navy-light: #0D5078;
+  --blue:       #0084E1;
+  --blue-light: #EBF2FF;
+  --orange:     #FA4616;
+  --orange-lt:  #FFF0EB;
+  --white:      #FFFFFF;
+  --off-white:  #F7F8FA;
+  --border:     #E2E8F0;
+  --border-mid: #CBD5E1;
+  --text-primary:   #0F172A;
+  --text-secondary: #475569;
+  --text-muted:     #94A3B8;
+  --p1-color: #1D4ED8; --p1-bg: #EFF6FF; --p1-border: #BFDBFE;
+  --p2-color: #166534; --p2-bg: #F0FDF4; --p2-border: #BBF7D0;
+  --p3-color: #5B21B6; --p3-bg: #F5F3FF; --p3-border: #DDD6FE;
+  --p4-color: #92400E; --p4-bg: #FFFBEB; --p4-border: #FDE68A;
+  --p5-color: #9A3412; --p5-bg: #FFF7ED; --p5-border: #FED7AA;
+  --green:  #166534; --green-bg:  #F0FDF4;
+  --amber:  #92400E; --amber-bg:  #FFFBEB;
+  --red:    #991B1B; --red-bg:    #FEF2F2;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F1F5F9;
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.page-wrap { max-width: 1200px; margin: 0 auto; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  background: var(--navy);
+  padding: 48px 56px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 480px; height: 100%;
+  background: linear-gradient(135deg, transparent 40%, rgba(0,132,225,0.06) 100%);
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #5BAFD6;
+  font-weight: 500;
+  margin-bottom: 14px;
+  font-family: 'Inter Tight', sans-serif;
+}
+.hero-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+.hero-title span { color: #5BAFD6; }
+.hero-tagline {
+  font-size: 13px;
+  color: #7FB8D4;
+  font-style: italic;
+  margin-bottom: 18px;
+  letter-spacing: 0.2px;
+}
+.hero-desc {
+  font-size: 14px;
+  color: #A8C8DC;
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 28px;
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  background: rgba(255,255,255,0.08);
+  border: 0.5px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: #8BBDD4;
+  letter-spacing: 0.3px;
+}
+.hero-cop {
+  background: rgba(250,70,22,0.1);
+  border: 1px solid rgba(250,70,22,0.3);
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: center;
+  min-width: 200px;
+}
+.cop-eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #FA4616;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-family: 'Inter Tight', sans-serif;
+}
+.cop-main {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.cop-sub {
+  font-size: 11px;
+  color: #7FB8D4;
+  line-height: 1.5;
+}
+.cop-divider {
+  width: 32px;
+  height: 1px;
+  background: rgba(250,70,22,0.4);
+  margin: 10px auto;
+}
+.cop-stat {
+  font-size: 10px;
+  color: #5BAFD6;
+  letter-spacing: 0.5px;
+}
+
+/* Orange accent bar */
+.accent-bar {
+  height: 3px;
+  background: var(--orange);
+}
+
+/* ============================================================
+   LAYOUT GRID
+   ============================================================ */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 0;
+}
+.main-content { min-width: 0; }
+.sidebar {
+  background: var(--white);
+  border-left: 1px solid var(--border);
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section {
+  background: var(--white);
+  padding: 32px 40px;
+  border-bottom: 1px solid var(--border);
+}
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 6px;
+  font-family: 'Inter Tight', sans-serif;
+}
+.section-heading {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.section-intro {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   CoP ROOF BANNER
+   ============================================================ */
+.cop-roof {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.cop-roof-accent {
+  width: 3px;
+  height: 36px;
+  background: var(--orange);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.cop-roof-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #5BAFD6;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.cop-roof-text {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   PILLAR CARDS
+   ============================================================ */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.pillar-card {
+  border-radius: 10px;
+  padding: 16px 14px 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+  text-decoration: none;
+  display: block;
+}
+.pillar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.p1-card { background: var(--p1-bg); border-color: var(--p1-border); }
+.p2-card { background: var(--p2-bg); border-color: var(--p2-border); }
+.p3-card { background: var(--p3-bg); border-color: var(--p3-border); }
+.p4-card { background: var(--p4-bg); border-color: var(--p4-border); }
+.p5-card { background: var(--p5-bg); border-color: var(--p5-border); }
+.pillar-num {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.p1-card .pillar-num { color: var(--p1-color); }
+.p2-card .pillar-num { color: var(--p2-color); }
+.p3-card .pillar-num { color: var(--p3-color); }
+.p4-card .pillar-num { color: var(--p4-color); }
+.p5-card .pillar-num { color: var(--p5-color); }
+.pillar-icon-wrap { display: none; }
+.pillar-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.pillar-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.pillar-link {
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.p1-card .pillar-link { color: var(--p1-color); }
+.p2-card .pillar-link { color: var(--p2-color); }
+.p3-card .pillar-link { color: var(--p3-color); }
+.p4-card .pillar-link { color: var(--p4-color); }
+.p5-card .pillar-link { color: var(--p5-color); }
+
+/* ============================================================
+   ACTIVITY CARDS
+   ============================================================ */
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.activity-card {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-mid);
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+  text-decoration: none;
+  display: block;
+}
+.activity-card:hover {
+  border-color: var(--border-mid);
+  background: var(--white);
+}
+.activity-icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+  display: block;
+}
+.activity-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.activity-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.activity-ref {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ============================================================
+   DOCUMENT LINK LISTS
+   ============================================================ */
+.doc-list { display: flex; flex-direction: column; gap: 6px; }
+.doc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.12s, background 0.12s;
+}
+.doc-item:hover {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--navy);
+}
+.doc-item-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.doc-item-text { flex: 1; }
+.doc-item-ref {
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  font-weight: 400;
+}
+.doc-badge {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+.badge-issued   { background: #DBEAFE; color: #1D4ED8; }
+.badge-draft    { background: #F1F5F9; color: #64748B; }
+.badge-new      { background: #DCFCE7; color: #166534; }
+.badge-register { background: #FEF3C7; color: #92400E; }
+
+/* ============================================================
+   METRICS / RAG
+   ============================================================ */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.metric-card {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.metric-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.metric-value {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.mv-green { color: var(--green); }
+.mv-amber { color: var(--amber); }
+.mv-red   { color: var(--red); }
+.mv-navy  { color: var(--navy); }
+.metric-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.metric-rag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.rag-green { background: var(--green-bg); color: var(--green); }
+.rag-amber { background: var(--amber-bg); color: var(--amber); }
+.rag-red   { background: var(--red-bg);   color: var(--red); }
+.rag-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar-section {
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-heading {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+.sidebar-links { display: flex; flex-direction: column; gap: 4px; }
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: background 0.1s, color 0.1s;
+}
+.sidebar-link:hover {
+  background: var(--off-white);
+  color: var(--navy);
+}
+.sidebar-link-icon {
+  font-size: 14px;
+  width: 18px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+.sidebar-link-badge {
+  margin-left: auto;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--border);
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.contact-block {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+.contact-label {
+  font-size: 10px;
+  color: #5BAFD6;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.contact-text {
+  font-size: 12px;
+  color: #A8C8DC;
+  line-height: 1.6;
+}
+.contact-text strong { color: var(--white); }
+
+/* ============================================================
+   TWO-COLUMN SECTION GRID
+   ============================================================ */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.col-heading {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.col-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   ANNOUNCEMENTS / NOTICE
+   ============================================================ */
+.notice {
+  background: var(--blue-light);
+  border: 1px solid #BFDBFE;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: #1E40AF;
+  line-height: 1.6;
+}
+.notice strong { font-weight: 600; }
+.notice-orange {
+  background: var(--orange-lt);
+  border-color: #FED7AA;
+  border-left-color: var(--orange);
+  color: #9A3412;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.page-footer {
+  background: var(--navy);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-brand {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--white);
+}
+.footer-brand span { color: #5BAFD6; }
+.footer-meta {
+  font-size: 11px;
+  color: #7FB8D4;
+}
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+.footer-link {
+  font-size: 11px;
+  color: #5BAFD6;
+  text-decoration: none;
+}
+.footer-link:hover { color: var(--white); }
+.orange-pip {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* Utilities */
+.mt8 { margin-top: 8px; }
+.mt16 { margin-top: 16px; }
+.mb0 { margin-bottom: 0; }
+hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">REGENT Craft Inc. &nbsp;·&nbsp; Manufacturing Quality</div>
+      <div class="hero-title">Manufacturing Quality<br>Operating System</div>
+      <div class="hero-tagline">Controlled delivery of safe, repeatable performance.</div>
+      <div class="hero-desc">
+        The MQOS is how REGENT defines, controls, and assures quality across every product, process, supplier, and system on the Viceroy programme. Five pillars. One purpose. Every vehicle, every time.
+      </div>
+      <div class="hero-chips">
+        <span class="chip">Viceroy · Block Zero</span>
+        
+        <span class="chip">Five-pillar framework</span>
+        <span class="chip">PDCA · Plan · Do · Check · Act</span>
+      </div>
+    </div>
+    <div>
+      <div class="hero-cop">
+        <div class="cop-eyebrow">Governing objective</div>
+        <div class="cop-main">Conformity of<br>Production (CoP)</div>
+        <div class="cop-divider"></div>
+        <div class="cop-sub">Every vehicle built at REGENT<br>conforms to its approved design.</div>
+        <div class="cop-divider"></div>
+        <div class="cop-stat">Viceroy Programme · Block Zero</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="accent-bar"></div>
+
+<!-- ============================================================
+     MAIN + SIDEBAR GRID
+     ============================================================ -->
+<div class="main-grid">
+<div class="main-content">
+
+  <!-- BLOCK ZERO NOTICE -->
+  <div class="section" style="padding-bottom: 20px;">
+    <div class="notice notice-orange">
+      <strong>Block Zero — Industrialisation phase active.</strong> The MQOS is being established alongside the first Viceroy build. All documents are v0.1 Draft unless marked Issued. Obligations apply in full from the first production event regardless of programme phase.
+    </div>
+  </div>
+  <hr class="section-rule">
+
+  <!-- ============================================================
+       FIVE PILLARS
+       ============================================================ -->
+  <div class="section">
+    <div class="section-eyebrow">Architecture</div>
+    <div class="section-heading">The five pillars</div>
+    <div class="section-intro">
+      The MQOS is built on five pillars. Each covers a distinct domain of manufacturing quality. Together they hold up Conformity of Production — the assurance that every vehicle we build conforms to its approved design.
+    </div>
+
+    <div class="cop-roof">
+      <div class="cop-roof-accent"></div>
+      <div>
+        <div class="cop-roof-label">Held up by all five pillars</div>
+        <div class="cop-roof-text">Conformity of Production &nbsp;·&nbsp; Certification readiness &nbsp;·&nbsp; Customer and programme confidence</div>
+      </div>
+    </div>
+
+    <div class="pillars-grid">
+
+      <!-- P1 — LINK: Update href to your P1 SharePoint folder -->
+      <a href="#" class="pillar-card p1-card">
+        <div class="pillar-num">P1</div>
+        <div class="pillar-title">Product and Process Definition</div>
+        <div class="pillar-meta">12 documents &nbsp;·&nbsp; LQ series</div>
+        <div class="pillar-link">Open pillar &rarr;</div>
+      </a>
+
+      <!-- P2 — LINK: Update href to your P2 SharePoint folder -->
+      <a href="#" class="pillar-card p2-card">
+        <div class="pillar-num">P2</div>
+        <div class="pillar-title">Build Integrity</div>
+        <div class="pillar-meta">17 documents &nbsp;·&nbsp; BI series</div>
+        <div class="pillar-link">Open pillar &rarr;</div>
+      </a>
+
+      <!-- P3 — LINK: Update href to your P3 SharePoint folder -->
+      <a href="#" class="pillar-card p3-card">
+        <div class="pillar-num">P3</div>
+        <div class="pillar-title">Conformity Evidence</div>
+        <div class="pillar-meta">4 documents &nbsp;·&nbsp; CE series</div>
+        <div class="pillar-link">Open pillar &rarr;</div>
+      </a>
+
+      <!-- P4 — LINK: Update href to your P4 SharePoint folder -->
+      <a href="#" class="pillar-card p4-card">
+        <div class="pillar-num">P4</div>
+        <div class="pillar-title">Supplier and Supply Chain Quality</div>
+        <div class="pillar-meta">24 documents &nbsp;·&nbsp; SQ series</div>
+        <div class="pillar-link">Open pillar &rarr;</div>
+      </a>
+
+      <!-- P5 — LINK: Update href to your P5 SharePoint folder -->
+      <a href="#" class="pillar-card p5-card">
+        <div class="pillar-num">P5</div>
+        <div class="pillar-title">System Assurance</div>
+        <div class="pillar-meta">12 documents &nbsp;·&nbsp; SA series</div>
+        <div class="pillar-link">Open pillar &rarr;</div>
+      </a>
+
+    </div>
+  </div>
+  <hr class="section-rule">
+
+  <!-- ============================================================
+       START HERE + GOVERNANCE
+       ============================================================ -->
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-eyebrow">New to the MQOS?</div>
+        <div class="col-heading">Start here</div>
+        <div class="col-desc">
+          If you are new to REGENT Manufacturing, or new to how we define quality here — these are the first two documents to read. They define who we are, how we behave, and what the system is built to achieve.
+        </div>
+        <div class="doc-list">
+          <!-- LINK: SA-001 -->
+          <a href="#" class="doc-item">
+            <span class="doc-item-icon" style="font-size:13px;color:var(--text-muted);">&#9632;</span>
+            <span class="doc-item-text">Quality, Safety and Escalation Behaviours</span>
+            <span class="doc-badge badge-issued">Issued</span>
+            <span class="doc-item-ref">SA-001</span>
+          </a>
+          <!-- LINK: SYS-010 Quality Manual -->
+          <a href="#" class="doc-item">
+            <span class="doc-item-icon" style="font-size:13px;color:var(--text-muted);">&#9632;</span>
+            <span class="doc-item-text">MQOS Quality Manual</span>
+            <span class="doc-badge badge-issued">Issued</span>
+            <span class="doc-item-ref">SYS-010</span>
+          </a>
+          <!-- LINK: SA-001 Stop-Call-Wait section -->
+          <a href="#" class="doc-item">
+            <span class="doc-item-icon" style="font-size:13px;color:var(--text-muted);">&#9632;</span>
+            <span class="doc-item-text">Stop-Call-Wait — what it means and when to use it</span>
+            <span class="doc-item-ref">SA-001 §5</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="section-eyebrow">Document control</div>
+        <div class="col-heading">Governance and register</div>
+        <div class="col-desc">
+          All MQOS documents are version-controlled, pillar-classified, and relevance flagged. The master register is the single source of truth for what is current and approved.
+        </div>
+        <div class="doc-list">
+          <!-- LINK: Master document register -->
+          <a href="#" class="doc-item">
+            <span class="doc-item-icon" style="font-size:13px;color:var(--text-muted);">&#9632;</span>
+            <span class="doc-item-text">MQOS Master Document Register</span>
+            <span class="doc-badge badge-register">Register</span>
+            <span class="doc-item-ref">SYS</span>
+          </a>
+          <!-- LINK: Document control procedure -->
+          <a href="#" class="doc-item">
+            <span class="doc-item-icon" style="font-size:13px;color:var(--text-muted);">&#9632;</span>
+            <span class="doc-item-text">Document Control Procedure</span>
+            <span class="doc-badge badge-draft">Draft</span>
+            <span class="doc-item-ref">SYS</span>
+          </a>
+          <!-- LINK: Revision history -->
+          <a href="#" class="doc-item">
+            <span class="doc-item-icon" style="font-size:13px;color:var(--text-muted);">&#9632;</span>
+            <span class="doc-item-text">Revision history and change log</span>
+            <span class="doc-item-ref">SYS</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="section-rule">
+
+  <!-- ============================================================
+       ACTIVITY QUICK ACCESS
+       ============================================================ -->
+  <div class="section">
+    <div class="section-eyebrow">Quick access</div>
+    <div class="section-heading">What do you need to do?</div>
+    <div class="section-intro">
+      Find the right document or process fast. Select the activity that matches what you need to do right now.
+    </div>
+    <div class="activity-grid">
+
+      <!-- LINK: NCR process -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Raise a non-conformance</div>
+        <div class="activity-desc">Open an NCR in Jira. MRB referral. SCAR process and 8D.</div>
+        <div class="activity-ref">BI-002 &nbsp;·&nbsp; BI-018 &nbsp;·&nbsp; SQ-011</div>
+      </a>
+
+      <!-- LINK: Supplier qualification -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Qualify a new supplier</div>
+        <div class="activity-desc">New supplier approval workflow. Approved Supplier Register.</div>
+        <div class="activity-ref">SQ-017 &nbsp;·&nbsp; SQ-023</div>
+      </a>
+
+      <!-- LINK: Receiving inspection -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Inspect incoming parts</div>
+        <div class="activity-desc">Receiving inspection steps. ION MES release. CoC verification.</div>
+        <div class="activity-ref">SQ-022 &nbsp;·&nbsp; SQ-010</div>
+      </a>
+
+      <!-- LINK: Measurement request -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Dimensional inspection</div>
+        <div class="activity-desc">PolyWorks. Faro Arm. Laser Tracker. Inspection procedures.</div>
+        <div class="activity-ref">BI-015 &nbsp;·&nbsp; BI-016</div>
+      </a>
+
+      <!-- LINK: Gate review -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Review a programme gate</div>
+        <div class="activity-desc">Gate deliverable matrix. Gate closure record. LQOS framework.</div>
+        <div class="activity-ref">LQOS-002 &nbsp;·&nbsp; LQ-001</div>
+      </a>
+
+      <!-- LINK: Operator qualifications -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Check operator qualifications</div>
+        <div class="activity-desc">Training record log. Competence verification. Special process quals.</div>
+        <div class="activity-ref">SA-006 &nbsp;·&nbsp; SA-011</div>
+      </a>
+
+      <!-- LINK: PPAP submission -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Submit or review a PPAP</div>
+        <div class="activity-desc">Submission levels reference. Part approval and validation standard.</div>
+        <div class="activity-ref">SQ-003 &nbsp;·&nbsp; SQ-024</div>
+      </a>
+
+      <!-- LINK: MRB -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Refer to MRB</div>
+        <div class="activity-desc">Material Review Board process. Disposition authority. Hold management.</div>
+        <div class="activity-ref">BI-018</div>
+      </a>
+
+      <!-- LINK: Audit -->
+      <a href="#" class="activity-card">
+        <div class="activity-title">Plan or conduct an audit</div>
+        <div class="activity-desc">Internal audit procedure. Audit schedule. Report template.</div>
+        <div class="activity-ref">SA-002 &nbsp;·&nbsp; SA-008</div>
+      </a>
+
+    </div>
+  </div>
+  <hr class="section-rule">
+
+  <!-- ============================================================
+       KEY DOCUMENTS BY PILLAR
+       ============================================================ -->
+  
+
+  <!-- ============================================================
+       PERFORMANCE AT A GLANCE
+       ============================================================ -->
+  <div class="section">
+    <div class="section-eyebrow">Performance</div>
+    <div class="section-heading">Quality at a glance</div>
+    <div class="section-intro">
+      Live indicators updated from ION MES and Jira. Block Zero baselines being established — values will populate as serial production data accumulates.
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Open SC SCARs</div>
+        <div class="metric-rag rag-green"><span class="rag-dot"></span> On target</div>
+        <div class="metric-value mv-green">0</div>
+        <div class="metric-sub">Target: zero beyond 45 working days</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Incoming defect rate</div>
+        <div class="metric-rag rag-amber"><span class="rag-dot"></span> Establishing</div>
+        <div class="metric-value mv-amber">—</div>
+        <div class="metric-sub">Baseline being established · Block Zero</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Audit programme</div>
+        <div class="metric-rag rag-green"><span class="rag-dot"></span> On track</div>
+        <div class="metric-value mv-green">Active</div>
+        <div class="metric-sub">Next quarterly review scheduled</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Open High / Critical risks</div>
+        <div class="metric-rag rag-amber"><span class="rag-dot"></span> Under management</div>
+        <div class="metric-value mv-amber">—</div>
+        <div class="metric-sub">Risk register active · see SA-004</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Approved suppliers</div>
+        <div class="metric-rag rag-amber"><span class="rag-dot"></span> Establishing</div>
+        <div class="metric-value mv-amber">—</div>
+        <div class="metric-sub">Register being built · SQ-023</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">LR interface</div>
+        <div class="metric-rag rag-green"><span class="rag-dot"></span> Active</div>
+        <div class="metric-value mv-green">Active</div>
+        <div class="metric-sub">Viceroy programme · certification active</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main-content -->
+
+<!-- ============================================================
+     SIDEBAR
+     ============================================================ -->
+<div class="sidebar">
+
+  <!-- What MQOS means -->
+  <div class="sidebar-section">
+    <div class="sidebar-heading">What quality means at REGENT</div>
+    <p style="font-size:12px; color:var(--text-secondary); line-height:1.7; margin-bottom:12px;">
+      In a marine-regulated, aerospace-engineered vehicle, quality is not inspection. It is structured risk control embedded in design validation, supplier governance, and manufacturing discipline.
+    </p>
+    <p style="font-size:12px; color:var(--text-secondary); line-height:1.7; margin-bottom:12px;">
+      We measure quality by:
+    </p>
+    <ul style="font-size:12px; color:var(--text-secondary); line-height:1.8; padding-left:16px; margin-bottom:0;">
+      <li>Failure prevention, not defect sorting</li>
+      <li>Data-driven evidence, not assumption</li>
+      <li>Conformity of Production</li>
+      <li>Sustained field reliability</li>
+    </ul>
+  </div>
+
+  <!-- Stop-Call-Wait -->
+  <div class="sidebar-section" style="background:var(--orange-lt); border-left:3px solid var(--orange);">
+    <div class="sidebar-heading" style="color:var(--orange);">Stop · Call · Wait</div>
+    <p style="font-size:12px; color:#7C2D12; line-height:1.7; margin-bottom:10px;">
+      Any person at REGENT has the authority and obligation to stop any activity where safety, compliance, or quality conformity is in doubt.
+    </p>
+    <p style="font-size:12px; font-weight:600; color:#9A3412; margin-bottom:10px;">
+      Stop the activity &rarr; Call Manufacturing Quality &rarr; Wait for clearance.
+    </p>
+    <!-- LINK: SA-001 -->
+    <a href="#" class="doc-item" style="background:white; border-color:#FED7AA;">
+      <span class="doc-item-icon" style="font-size:13px;color:var(--text-muted);">&#9632;</span>
+      <span class="doc-item-text" style="font-size:11px;">Full policy — SA-001</span>
+    </a>
+  </div>
+
+  <!-- Quality functions -->
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Quality functions</div>
+    <div class="sidebar-links">
+      <!-- LINK: CoP procedure -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Conformity of Production
+        <span class="sidebar-link-badge">LQ-005</span>
+      </a>
+      <!-- LINK: Quality Assurance -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Quality Assurance
+        <span class="sidebar-link-badge">SA-002</span>
+      </a>
+      <!-- LINK: Supplier Quality -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Supplier Quality
+        <span class="sidebar-link-badge">SQ-016</span>
+      </a>
+      <!-- LINK: Measurement -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Measurement and Inspection
+        <span class="sidebar-link-badge">BI-015</span>
+      </a>
+      <!-- LINK: MRB -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Material Review Board (MRB)
+        <span class="sidebar-link-badge">BI-018</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Performance and assurance -->
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Performance and assurance</div>
+    <div class="sidebar-links">
+      <!-- LINK: Management review -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Management Review
+        <span class="sidebar-link-badge">SA-003</span>
+      </a>
+      <!-- LINK: KPI dashboard -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        KPI Dashboard
+      </a>
+      <!-- LINK: Audit schedule -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Audit Schedule
+        <span class="sidebar-link-badge">SA-008</span>
+      </a>
+      <!-- LINK: Field quality -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Field Quality and Warranty
+        <span class="sidebar-link-badge">SA-007</span>
+      </a>
+      <!-- LINK: Risk register -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Risk Register
+        <span class="sidebar-link-badge">SA-004</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Templates -->
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Templates and forms</div>
+    <div class="sidebar-links">
+      <!-- LINK: Audit report form -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Audit Report Form
+        <span class="sidebar-link-badge">TPL-002</span>
+      </a>
+      <!-- LINK: Gate closure record -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Gate Closure Record
+        <span class="sidebar-link-badge">TPL-006</span>
+      </a>
+      <!-- LINK: Gate deliverable tracker -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        Gate Deliverable Tracker
+        <span class="sidebar-link-badge">TPL-007</span>
+      </a>
+      <!-- LINK: SC/CC/KPC Register -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        SC / CC / KPC Register
+        <span class="sidebar-link-badge">TPL-010</span>
+      </a>
+      <!-- LINK: PFMEA session record -->
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-icon" style="font-size:11px;color:var(--text-muted);">&#8250;</span>
+        PFMEA Session Record
+        <span class="sidebar-link-badge">TPL-011</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Contact block -->
+  <div class="sidebar-section">
+    <div class="contact-block">
+      <div class="contact-label">Questions about the MQOS?</div>
+      <div class="contact-text">
+        Raise an issue or question in <strong>Jira &rarr; Manufacturing Quality</strong> or contact the Manufacturing Quality team directly.<br><br>
+        <strong>Stop-Call-Wait concerns</strong> go directly to Manufacturing Quality — do not wait.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end sidebar -->
+</div><!-- end main-grid -->
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<div class="page-footer">
+  <div>
+    <div class="footer-brand">REGENT <span>Manufacturing Quality Operating System</span></div>
+    <div class="footer-meta">Manufacturing Quality &nbsp;·&nbsp; Viceroy Programme &nbsp;·&nbsp; Block Zero</div>
+  </div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Last updated: Jun 2026</a>
+    <a href="#" class="footer-link">Owner: Manufacturing Quality</a>
+    <!-- LINK: Jira quality project -->
+    <a href="#" class="footer-link">Questions &rarr; Jira</a>
+  </div>
+</div>
+
+</div><!-- end page-wrap -->
+</body>
+</html>
